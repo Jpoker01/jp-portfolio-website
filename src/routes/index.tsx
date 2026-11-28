@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { JpMark } from "@/components/jp-mark";
-import { FogBackground } from "@/components/fog-background";
 import {
   Menu,
   X,
@@ -834,7 +833,11 @@ function Footer() {
 function Index() {
   return (
     <div className="min-h-screen">
-      <FogBackground />
+      <div className="fog-layer" aria-hidden="true">
+        <div className="fog-haze fog-haze-a" />
+        <div className="fog-haze fog-haze-b" />
+        <div className="fog-grain" />
+      </div>
       <Nav />
       <main>
         <Hero />
