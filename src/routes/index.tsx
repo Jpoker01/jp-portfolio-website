@@ -413,7 +413,7 @@ function ProjectCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open the ${project.title} web app`}
-            className="block rounded-sm transition-transform duration-[340ms] ease-out hover:scale-[1.06] focus-visible:scale-[1.06]"
+            className="block rounded-sm transition-transform duration-[340ms] ease-out hover:scale-[1.1] focus-visible:scale-[1.1]"
           >
             {project.image && (
               <img
