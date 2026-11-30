@@ -54,7 +54,7 @@ const PROJECTS = [
     title: "Authorship Verification System",
     tag: "Master's Thesis",
     image: "/verifyauthor-card-still.jpg",
-    video: "/verifyauthor-card.mp4",
+    video: "/verifyauthor-card.mp4?v=3",
     previewUrl: "https://www.verifyauthor.dev",
     description:
       "End-to-end authorship verification system for English texts. Several hundred experiments across BoW/TF-IDF, graph-based, transformer (Longformer) and LLM approaches, with Optuna searching through thousands of preprocessing, feature and model pipelines. Best result F1 92.38%. The live web app (FastAPI + React) serves a lightweight logistic-regression model, small and cheap to run.",
