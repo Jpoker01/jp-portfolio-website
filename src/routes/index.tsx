@@ -55,6 +55,7 @@ const PROJECTS = [
     tag: "Master's Thesis",
     image: "/verifyauthor-card-still.jpg",
     video: "/verifyauthor-card.mp4",
+    previewUrl: "https://www.verifyauthor.dev",
     description:
       "End-to-end authorship verification system for English texts. Several hundred experiments across BoW/TF-IDF, graph-based, transformer (Longformer) and LLM approaches, with Optuna searching through thousands of preprocessing, feature and model pipelines. Best result F1 92.38%. The live web app (FastAPI + React) serves a lightweight logistic-regression model, small and cheap to run.",
     stack: ["Python", "transformers", "Longformer", "Optuna", "FastAPI", "React", "TypeScript"],
@@ -68,6 +69,7 @@ const PROJECTS = [
     tag: "Bachelor's Thesis · SAP",
     image: null,
     video: null,
+    previewUrl: null,
     description:
       "Binary classification of SAP customer incidents at sentence level, built on real production incident data. Systematic comparison of dataset balancing methods, vector representations and classifiers, traditional vs. modern approaches.",
     stack: ["Python", "scikit-learn", "TF-IDF", "NLP", "SAP"],
@@ -403,35 +405,59 @@ function ProjectCard({
           project.image ? "lg:justify-center" : ""
         }`}
       >
-        {project.image && (
-          <img
-            src={project.image}
-            alt={`${project.title} preview`}
-            width={480}
-            height={250}
-            loading="lazy"
-            decoding="async"
-            className={`w-full h-auto border border-ink-800 rounded-sm ${
-              project.video ? "hidden motion-reduce:block" : ""
-            }`}
-          />
-        )}
-        {project.video && (
-          // A silent loop of the app in use; visitors who ask for reduced
-          // motion get the still image above instead.
-          <video
-            src={project.video}
-            poster={project.image ?? undefined}
-            width={480}
-            height={250}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            aria-label={`${project.title} demo`}
-            className="w-full h-auto border border-ink-800 rounded-sm motion-reduce:hidden"
-          />
+        {project.previewUrl ? (
+          // The preview opens the live app and grows a little on hover, so it
+          // reads as a link.
+          <a
+            href={project.previewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open the ${project.title} web app`}
+            className="block rounded-sm transition-transform duration-[340ms] ease-out hover:scale-[1.06] focus-visible:scale-[1.06]"
+          >
+            {project.image && (
+              <img
+                src={project.image}
+                alt={`${project.title} preview`}
+                width={480}
+                height={250}
+                loading="lazy"
+                decoding="async"
+                className={`w-full h-auto border border-ink-800 rounded-sm ${
+                  project.video ? "hidden motion-reduce:block" : ""
+                }`}
+              />
+            )}
+            {project.video && (
+              // A silent loop of the app in use; visitors who ask for reduced
+              // motion get the still image above instead.
+              <video
+                src={project.video}
+                poster={project.image ?? undefined}
+                width={480}
+                height={250}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-label={`${project.title} demo`}
+                className="w-full h-auto border border-ink-800 rounded-sm motion-reduce:hidden"
+              />
+            )}
+          </a>
+        ) : (
+          project.image && (
+            <img
+              src={project.image}
+              alt={`${project.title} preview`}
+              width={480}
+              height={250}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto border border-ink-800 rounded-sm"
+            />
+          )
         )}
         <div className="flex flex-wrap gap-x-3 gap-y-3">
           {project.stack.map((s) => (
